@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - La Golosita de los Andes | Historia y Tradición</title>
+    <meta name="description" content="Conoce la historia de La Golosita de los Andes, un lugar con tradición familiar donde elaboramos los mejores postres y helados artesanales desde 1983.">
+    <meta name="keywords" content="La Golosita, postres artesanales, helados, Los Andes, pastelería tradicional, historia, nosotros">
+    <meta name="author" content="La Golosita de los Andes">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa: #d86ba1;
+            --rosa-claro: #f8d7e9;
+            --blanco: #fff;
+            --celeste: #87ceeb;
+            --celeste-claro: #e1f5fe;
+            --amarillo: #ffde59;
+            --amarillo-claro: #fff9c4;
+            --gris: #f9f9f9;
+            --gris-oscuro: #777;
+            --sombra: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transicion: all 0.3s ease;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--rosa-claro) 0%, var(--celeste-claro) 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            color: var(--blanco);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="40" fill="white"/></svg>');
+            background-size: 200px;
+            opacity: 0.1;
+        }
+        
+        .logo {
+            width: 180px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+        
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--blanco);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .breadcrumb-container {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .breadcrumb a {
+            color: var(--rosa);
+            text-decoration: none;
+            transition: var(--transicion);
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--celeste);
+        }
+        
+        .breadcrumb span {
+            margin: 0 10px;
+            color: var(--gris-oscuro);
+        }
+        
+        /* Main Content */
+        .main-section {
+            padding: 60px 0;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .info {
+            background: var(--blanco);
+            border-radius: 15px;
+            box-shadow: var(--sombra);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transicion);
+        }
+        
+        .info:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--rosa), var(--celeste));
+        }
+        
+        .info h2 {
+            color: var(--rosa);
+            margin-bottom: 20px;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .info h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--rosa);
+        }
+        
+        .info p {
+            font-size: 1.1rem;
+            color: var(--gris-oscuro);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .highlight {
+            background: var(--amarillo-claro);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--amarillo);
+            margin: 25px 0;
+        }
+        
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--sombra);
+            transition: var(--transicion);
+            height: 250px;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .gallery-item:nth-child(1) {
+            grid-column: 1 / 3;
+            height: 280px;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transicion);
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: var(--blanco);
+            padding: 15px;
+            opacity: 0;
+            transition: var(--transicion);
+        }
+        
+        .gallery-item:hover .gallery-caption {
+            opacity: 1;
+        }
+        
+        /* Values Section */
+        .values-section {
+            background: var(--blanco);
+            padding: 60px 0;
+            margin: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            color: var(--rosa);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--rosa);
+        }
+        
+        .section-title p {
+            color: var(--gris-oscuro);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .value-card {
+            background: var(--gris);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: var(--transicion);
+            box-shadow: var(--sombra);
+        }
+        
+        .value-card:hover {
+            background: var(--blanco);
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--rosa);
+            margin-bottom: 20px;
+            background: var(--rosa-claro);
+            width: 70px;
+            height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            transition: var(--transicion);
+        }
+        
+        .value-card:hover .value-icon {
+            background: var(--rosa);
+            color: var(--blanco);
+        }
+        
+        .value-card h3 {
+            color: var(--rosa);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .value-card p {
+            color: var(--gris-oscuro);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--rosa) 0%, var(--celeste) 100%);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--blanco);
+            margin: 60px 0;
+        }
+        
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--blanco);
+            color: var(--rosa);
+            padding: 15px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transicion);
+            box-shadow: var(--sombra);
+        }
+        
+        .btn:hover {
+            background: var(--amarillo);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-volver-index {
+            display: inline-block;
+            margin-top: 18px;
+            background: var(--rosa);
+            color: var(--blanco);
+            padding: 12px 32px;
+            border-radius: 22px;
+            font-size: 1.05rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.3s, color 0.3s;
+            box-shadow: 0 2px 8px rgba(216,107,161,0.08);
+        }
+        
+        .btn-volver-index:hover {
+            background: var(--celeste);
+            color: var(--rosa);
+        }
+        
+        @media (max-width: 600px) {
+            .btn-volver-index {
+                width: 90vw;
+                font-size: 1rem;
+                padding: 12px 0;
+            }
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--rosa) 0%, var(--celeste) 100%);
+            color: var(--blanco);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--blanco);
+        }
+        
+        .footer-section p, .footer-section a {
+            color: var(--blanco);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transicion);
+        }
+        
+        .footer-section a:hover {
+            color: var(--amarillo);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            background: var(--blanco);
+            color: var(--rosa);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transicion);
+        }
+        
+        .social-links a:hover {
+            background: var(--amarillo);
+            color: var(--blanco);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .gallery {
+                order: -1;
+            }
+            
+            .header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px 30px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .info, .value-card {
+                padding: 25px;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-item:nth-child(1) {
+                grid-column: 1;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .info h2 {
+                font-size: 1.7rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .btn-volver-index {
+                width: 90vw;
+                font-size: 1rem;
+                padding: 12px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="index.html" style="display:inline-block;">
+                <img src="logo_golosita_Mesa_de_trabajo_1-removebg-preview.png" alt="Logo La Golosita de los Andes" class="logo" style="cursor:pointer;">
+            </a>
+            <h1>Nosotros</h1>
+            <p>Más de 50 años endulzando momentos en Los Andes con tradición y amor</p>
+            <a href="index.html" class="btn-volver-index">Volver al inicio</a>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="container breadcrumb-container">
+            <a href="index.html">Inicio</a>
+            <span>/</span>
+            <a href="nosotros.html">Nosotros</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-section">
+        <div class="container">
+            <div class="content-grid">
+                <div class="info">
+                    <h2>Comodidad y ambiente único</h2>
+                    <p>
+                        En <strong>La Golosita de los Andes</strong> te invitamos a disfrutar de un ambiente acogedor, ideal para conversar con amigos, estudiar tranquilamente o simplemente pasar un buen rato. Nuestro local está diseñado para que te sientas cómodo y relajado, rodeado de aromas dulces y la mejor atención.
+                    </p>
+                    
+                    <div class="highlight">
+                        <p>Nuestra pastelería familiar ha sido testigo de generaciones de clientes que han disfrutado de nuestras recetas tradicionales.</p>
+                    </div>
+                    
+                    <p>
+                        Ven y prueba nuestros postres caseros y helados artesanales, preparados con ingredientes naturales y mucho cariño. Ya sea que busques un espacio para trabajar, compartir o celebrar, aquí siempre encontrarás una mesa lista para ti.
+                    </p>
+                    <p>
+                        Nuestro compromiso es mantener viva la tradición pastelera de Los Andes, utilizando técnicas artesanales que hemos perfeccionado a lo largo de cuatro décadas. Cada producto que sale de nuestro horno lleva el sello de calidad y el amor por el detalle que nos caracteriza.
+                    </p>
+                    <p>
+                        ¡Te esperamos para que vivas momentos inolvidables en La Golosita!
+                    </p>
+                </div>
+                
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="MOSTRADOR.jpg" alt="Interior acogedor de La Golosita">
+                        <div class="gallery-caption">Nuestro local en el corazón de Los Andes</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="POSTRES.jpg" alt="Postres artesanales La Golosita">
+                        <div class="gallery-caption">Postres elaborados artesanalmente</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="NOSOTROS.jpg" alt="Clientes disfrutando en La Golosita">
+                        <div class="gallery-caption"> Nuestro grato ambiente</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Values Section -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Valores</h2>
+                <p>Los principios que guían todo lo que hacemos en La Golosita</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Pasión</h3>
+                    <p>Amamos lo que hacemos y ponemos el corazón en cada postre que elaboramos para ustedes.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Calidad</h3>
+                    <p>Utilizamos sólo ingredientes frescos y de primera calidad en todas nuestras preparaciones.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Tradición</h3>
+                    <p>Mantenemos vivas las recetas tradicionales que han endulzado a generaciones de andinos.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Familia</h3>
+                    <p>Somos una empresa familiar que trata a cada cliente como parte de nuestra propia familia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>¡Ven a visitarnos!</h2>
+                <p>Te esperamos en nuestro local ubicado en pleno centro de Los Andes para que disfrutes de la verdadera experiencia Golosita.</p>
+                <a href="contacto.html" class="btn">Cómo llegar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>La Golosita de los Andes</h3>
+                    <p>Endulzando momentos desde 1983. Pastelería tradicional chilena en el corazón de Los Andes.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contáctanos</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Esmeralda 247</p>
+                    <p><i class="fas fa-phone"></i> +56 9 7970161</p>
+                    <p><i class="fas fa-envelope"></i> golositasa@gmail.com</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <p>Mantente conectado con nosotros a través de nuestras redes sociales</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 La Golosita de los Andes - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Animación de aparición al hacer scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeIn 1s ease forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observar elementos para animación
+            const elementsToAnimate = document.querySelectorAll('.info, .gallery-item, .value-card');
+            elementsToAnimate.forEach(el => {
+                el.style.opacity = '0';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

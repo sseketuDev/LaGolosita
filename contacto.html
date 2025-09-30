@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - La Golosita de los Andes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="logo.jpg" type="image/png">
+    <style>
+        :root {
+            --rosa: #d86ba1;
+            --rosa-claro: #f8d7e9;
+            --blanco: #fff;
+            --celeste: #87ceeb;
+            --celeste-claro: #e1f5fe;
+            --amarillo: #ffde59;
+            --amarillo-claro: #fff9c4;
+            --gris: #f9f9f9;
+            --gris-oscuro: #777;
+            --sombra: 0 5px 15px rgba(0, 0, 0, 0.1);
+            --transicion: all 0.3s ease;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--rosa-claro) 0%, var(--celeste-claro) 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, var(--rosa) 0%, var(--celeste) 100%);
+            color: var(--blanco);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.05"><circle cx="50" cy="50" r="40" fill="white"/></svg>');
+            background-size: 200px;
+            opacity: 0.1;
+        }
+        
+        .logo {
+            width: 180px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+        
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background: var(--blanco);
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .breadcrumb-container {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .breadcrumb a {
+            color: var(--rosa);
+            text-decoration: none;
+            transition: var(--transicion);
+        }
+        
+        .breadcrumb a:hover {
+            color: var(--celeste);
+        }
+        
+        .breadcrumb span {
+            margin: 0 10px;
+            color: var(--gris-oscuro);
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 60px 0;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        /* Contact Info */
+        .contact-info {
+            background: var(--blanco);
+            border-radius: 15px;
+            box-shadow: var(--sombra);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transicion);
+        }
+        
+        .contact-info:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--rosa), var(--celeste));
+        }
+        
+        .contact-info h2 {
+            color: var(--rosa);
+            margin-bottom: 20px;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .contact-info h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--rosa);
+        }
+        
+        .contact-info p {
+            font-size: 1.1rem;
+            color: var(--gris-oscuro);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .contact-list {
+            margin-bottom: 30px;
+        }
+        
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            transition: var(--transicion);
+        }
+        
+        .contact-list li:hover {
+            transform: translateX(5px);
+        }
+        
+        .contact-list i {
+            width: 30px;
+            height: 30px;
+            background: var(--rosa-claro);
+            color: var(--rosa);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            transition: var(--transicion);
+        }
+        
+        .contact-list li:hover i {
+            background: var(--rosa);
+            color: var(--blanco);
+        }
+        
+        .contact-list a {
+            color: var(--gris-oscuro);
+            text-decoration: none;
+            transition: var(--transicion);
+        }
+        
+        .contact-list a:hover {
+            color: var(--rosa);
+        }
+        
+        /* Equivalencias */
+        .equivalencias {
+            background: var(--celeste-claro);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--celeste);
+            transition: var(--transicion);
+        }
+        
+        .equivalencias:hover {
+            transform: translateX(5px);
+        }
+        
+        .equivalencias h3 {
+            color: var(--celeste);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .equivalencias h3 i {
+            margin-right: 10px;
+        }
+        
+        .equivalencias ul {
+            list-style: none;
+        }
+        
+        .equivalencias li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .equivalencias li::before {
+            content: '•';
+            color: var(--rosa);
+            font-size: 1.5rem;
+            position: absolute;
+            left: 0;
+            top: -5px;
+        }
+        
+        /* Contact Form */
+        .contact-form {
+            background: var(--blanco);
+            border-radius: 15px;
+            box-shadow: var(--sombra);
+            padding: 40px;
+            transition: var(--transicion);
+        }
+        
+        .contact-form:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-form h2 {
+            color: var(--rosa);
+            margin-bottom: 25px;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .contact-form h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--rosa);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--rosa);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transicion);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--rosa);
+            box-shadow: 0 0 0 3px var(--rosa-claro);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--rosa);
+            color: var(--blanco);
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            box-shadow: var(--sombra);
+        }
+        
+        .btn:hover {
+            background: var(--celeste);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn i {
+            margin-left: 8px;
+        }
+        
+        .btn:disabled {
+            background: var(--gris-oscuro);
+            cursor: not-allowed;
+        }
+        
+        /* Alert Messages */
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: var(--transicion);
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .whatsapp-btn i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        /* Map Section */
+        .map-section {
+            margin: 60px 0;
+            text-align: center;
+        }
+        
+        .map-section h2 {
+            color: var(--rosa);
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .map-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--rosa);
+        }
+        
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            background: var(--blanco);
+            padding: 60px 0;
+            margin: 60px 0;
+            border-radius: 15px;
+            box-shadow: var(--sombra);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            color: var(--rosa);
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--rosa);
+        }
+        
+        .section-title p {
+            color: var(--gris-oscuro);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: var(--gris);
+            border-radius: 10px;
+            padding: 25px;
+            transition: var(--transicion);
+            cursor: pointer;
+        }
+        
+        .faq-item:hover {
+            background: var(--rosa-claro);
+            transform: translateY(-5px);
+        }
+        
+        .faq-item h3 {
+            color: var(--rosa);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .faq-item h3 i {
+            margin-right: 10px;
+        }
+        
+        .faq-item p {
+            color: var(--gris-oscuro);
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--rosa) 0%, var(--celeste) 100%);
+            color: var(--blanco);
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--blanco);
+        }
+        
+        .footer-section p, .footer-section a {
+            color: var(--blanco);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: var(--transicion);
+        }
+        
+        .footer-section a:hover {
+            color: var(--amarillo);
+            padding-left: 5px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            background: var(--blanco);
+            color: var(--rosa);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: var(--transicion);
+        }
+        
+        .social-links a:hover {
+            background: var(--amarillo);
+            color: var(--blanco);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .header h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 40px 20px 30px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .contact-info, .contact-form {
+                padding: 25px;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .contact-info h2, .contact-form h2 {
+                font-size: 1.7rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <img src="logo_golosita_Mesa_de_trabajo_1-removebg-preview.png" alt="Logo La Golosita de los Andes" class="logo">
+            <h1>Contáctanos</h1>
+            <p>¿Quieres cotizar postres o tortas a medida? Escríbenos por WhatsApp y te ayudamos a elegir el tamaño ideal para tu celebración.</p>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="container breadcrumb-container">
+            <a href="index.html">Inicio</a>
+            <span>/</span>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <div class="contact-info">
+                    <h2>¿Cómo cotizar?</h2>
+                    <p>
+                        En <strong>La Golosita de los Andes</strong> elaboramos postres y tortas personalizadas para cumpleaños, reuniones y eventos. Puedes pedir tu torta o postre a medida según la cantidad de personas que necesites atender.
+                    </p>
+                    
+                    <ul class="contact-list">
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <a href="tel:+56979700161">+56 9 7970 0161</a>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <a href="https://wa.me/56979700161" target="_blank">Envíanos un WhatsApp</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Esmeralda 247</span>
+                        </li>
+                        <li>
+                            <i class="fab fa-instagram"></i>
+                            <a href="https://instagram.com/lagolosita" target="_blank">@lagolosita</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <span>Lunes a Sábado: 9:00 - 21:00 hrs</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="equivalencias">
+                        <h3><i class="fas fa-ruler-combined"></i> Equivalencias de tamaños</h3>
+                        <ul>
+                            <li>Pequeña (20 cm) &mdash; 8 a 10 personas</li>
+                            <li>Mediana (24 cm) &mdash; 12 a 15 personas</li>
+                            <li>Grande (28 cm) &mdash; 18 a 22 personas</li>
+                            <li>Extra grande (32 cm) &mdash; 25 a 30 personas</li>
+                            <li>Porción individual &mdash; 1 persona</li>
+                        </ul>
+                    </div>
+                    
+                    <p>
+                        Si tienes una idea especial, ¡cuéntanos! Podemos preparar postres y tortas con los sabores y decoraciones que prefieras. Trabajamos con ingredientes de primera calidad y técnicas artesanales que hemos perfeccionado por más de 40 años.
+                    </p>
+                    
+                    <a href="https://wa.me/56979700161?text=Hola%20La%20Golosita%20de%20los%20Andes,%20me%20gustaría%20solicitar%20una%20cotización" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Contactar por WhatsApp
+                    </a>
+                </div>
+                
+                <div class="contact-form">
+                    <h2>Solicita tu cotización</h2>
+                    
+                    <p>Completa el formulario y te redirigiremos a WhatsApp con tu solicitud prellenada.</p>
+                    
+                    <div id="alertError" class="alert alert-error">
+                        <i class="fas fa-exclamation-circle"></i> Por favor, completa todos los campos obligatorios.
+                    </div>
+                    
+                    <form id="cotizacionForm">
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="evento">Tipo de evento</label>
+                            <select id="evento" name="evento">
+                                <option value="">Selecciona una opción</option>
+                                <option value="cumpleaños">Cumpleaños</option>
+                                <option value="matrimonio">Matrimonio</option>
+                                <option value="bautizo">Bautizo</option>
+                                <option value="empresa">Evento empresarial</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="personas">Número de personas</label>
+                            <input type="number" id="personas" name="personas" min="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="masa">Tipo de masa</label>
+                            <select id="masa" name="masa">
+                                <option value="">Selecciona una opción</option>
+                                <option value="bizcocho">Bizcocho</option>
+                                <option value="hoja">Hoja</option>
+                                <option value="panqueque">Panqueque</option>
+                                <option value="floker">Floker</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fecha">Fecha aproximada del evento</label>
+                            <input type="date" id="fecha" name="fecha">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="mensaje">Describe tu pedido *</label>
+                            <textarea id="mensaje" name="mensaje" placeholder="Sabores preferidos, decoración, alergias alimentarias, etc." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn" id="submitBtn">
+                            <span id="btnText">Enviar por WhatsApp</span>
+                            <i class="fab fa-whatsapp"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Map Section -->
+            <div class="map-section">
+                <h2>¿Dónde estamos?</h2>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3339.919746797928!2d-70.59915412429521!3d-32.8334997736694!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x968804e066e55e31%3A0x79f601fc0451595c!2sLa%20Golosita!5e0!3m2!1ses!2scl!4v1726470000000!5m2!1ses!2scl" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <div class="container">
+                    <div class="section-title">
+                        <h2>Preguntas Frecuentes</h2>
+                        <p>Resolvemos tus dudas sobre nuestros productos y servicios</p>
+                    </div>
+                    
+                    <div class="faq-grid">
+                        <div class="faq-item">
+                            <h3><i class="fas fa-question-circle"></i> ¿Con cuánta anticipación debo pedir mi torta?</h3>
+                            <p>Recomendamos hacer tu pedido con al menos 3 días de anticipación para tortas simples y 7 días para diseños elaborados o eventos grandes.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h3><i class="fas fa-question-circle"></i> ¿Hacen envíos a domicilio?</h3>
+                            <p>Sí, realizamos envíos a domicilio en Los Andes y localidades cercanas. El costo de envío varía según la ubicación.</p>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <h3><i class="fas fa-question-circle"></i> ¿Tienen opciones para alérgicos?</h3>
+                            <p>Sí, ofrecemos opciones sin gluten, sin lactosa y adaptamos recetas para otras alergias. Avísanos al hacer tu pedido.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>La Golosita de los Andes</h3>
+                    <p>Endulzando momentos desde 1983. Pastelería tradicional chilena en el corazón de Los Andes.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Horario de Atención</h3>
+                    <p>Lunes a Viernes: 10:00 - 19:30 hrs</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Síguenos</h3>
+                    <p>Mantente conectado con nosotros a través de nuestras redes sociales</p>
+                    <div class="social-links">
+                        <a href="https://www.instagram.com/lagolosita_losandes/?hl=es-la"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://wa.me/56979700161" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 La Golosita de los Andes - Todos los derechos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('cotizacionForm');
+            const alertError = document.getElementById('alertError');
+            const submitBtn = document.getElementById('submitBtn');
+            const btnText = document.getElementById('btnText');
+            
+            // Número de WhatsApp (reemplaza con el número real)
+            const whatsappNumber = "56979700161";
+            
+            // Función para enviar el formulario a WhatsApp
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validación básica
+                const nombre = document.getElementById('nombre').value;
+                const telefono = document.getElementById('telefono').value;
+                const mensaje = document.getElementById('mensaje').value;
+                
+                if (!nombre || !telefono || !mensaje) {
+                    showAlert(alertError, 'Por favor, completa todos los campos obligatorios.');
+                    return;
+                }
+                
+                // Obtener valores del formulario
+                const evento = document.getElementById('evento').value || 'No especificado';
+                const personas = document.getElementById('personas').value || 'No especificado';
+                const masa = document.getElementById('masa').value || 'No especificado';
+                const fecha = document.getElementById('fecha').value || 'No especificada';
+                
+                // Crear mensaje para WhatsApp
+                let whatsappMessage = `Hola La Golosita de los Andes, me gustaría solicitar una cotización:%0A%0A`;
+                whatsappMessage += `*Nombre:* ${nombre}%0A`;
+                whatsappMessage += `*Teléfono:* ${telefono}%0A`;
+                whatsappMessage += `*Tipo de evento:* ${evento}%0A`;
+                whatsappMessage += `*Número de personas:* ${personas}%0A`;
+                whatsappMessage += `*Tipo de masa:* ${masa}%0A`;
+                whatsappMessage += `*Fecha del evento:* ${fecha}%0A`;
+                whatsappMessage += `*Detalles del pedido:* ${mensaje}%0A%0A`;
+                whatsappMessage += `¡Gracias!`;
+                
+                // Redirigir a WhatsApp
+                window.open(`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`, '_blank');
+            });
+            
+            // Función para mostrar alertas
+            function showAlert(alertElement, message) {
+                alertElement.querySelector('i').nextSibling.textContent = message;
+                alertElement.style.display = 'block';
+                
+                // Ocultar alerta después de 5 segundos
+                setTimeout(() => {
+                    alertElement.style.display = 'none';
+                }, 5000);
+            }
+            
+            // Efecto de hover en FAQs
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+            
+            // Animación de aparición al hacer scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeIn 1s ease forwards';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            
+            // Observar elementos para animación
+            const elementsToAnimate = document.querySelectorAll('.contact-info, .contact-form, .faq-item, .map-section');
+            elementsToAnimate.forEach(el => {
+                el.style.opacity = '0';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
