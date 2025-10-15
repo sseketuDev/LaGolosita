@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code - La Golosita</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f8d7e9 0%, #e1f5fe 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        .logo {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #d86ba1;
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+        
+        .qr-container {
+            position: relative;
+            display: inline-block;
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        #qrcode {
+            border: 10px solid white;
+            border-radius: 10px;
+        }
+        
+        .qr-logo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 10px;
+            padding: 5px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .instructions {
+            margin-top: 25px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            color: #555;
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #d86ba1;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: #c55a90;
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .logo {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="logo_golosita_Mesa_de_trabajo_1-removebg-preview.png" alt="La Golosita" class="logo">
+        <h1>La Golosita</h1>
+        <p class="subtitle">Escanea el código QR para ver nuestro menú completo</p>
+        
+        <div class="qr-container">
+            <div id="qrcode"></div>
+            <img src="logo_golosita_Mesa_de_trabajo_1-removebg-preview.png" alt="Logo" class="qr-logo">
+        </div>
+        
+        <div class="instructions">
+            <p><strong>¿Cómo usar?</strong></p>
+            <p>1. Abre la cámara de tu teléfono</p>
+            <p>2. Enfoca el código QR</p>
+            <p>3. Toca el enlace que aparece</p>
+        </div>
+        
+        <a href="https://www.lagolosita.cl/cartaQR.html" class="btn">Ver Menú Directamente</a>
+    </div>
+
+    <script>
+        // Generar el código QR
+        const qrcode = new QRCode(document.getElementById("qrcode"), {
+            text: "https://www.lagolosita.cl/cartaQR.html",
+            width: 250,
+            height: 250,
+            colorDark: "#d86ba1",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+        
+        // Asegurar que el logo se mantenga centrado
+        setTimeout(() => {
+            const qrCanvas = document.querySelector('#qrcode canvas');
+            const qrImg = document.querySelector('#qrcode img');
+            const qrLogo = document.querySelector('.qr-logo');
+            
+            if (qrCanvas) {
+                qrLogo.style.display = 'block';
+            }
+        }, 100);
+    </script>
+</body>
+</html>
